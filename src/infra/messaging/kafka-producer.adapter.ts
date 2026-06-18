@@ -9,12 +9,9 @@ export class KafkaProducerAdapter implements MessagingEventBusPort, OnModuleInit
     ) {}
 
     async onModuleInit() {
-        try{
-            await this.kafkaService.connect();
-            console.log('KafkaProducerAdapter connected to Kafka');
-        } catch (error) {
-            console.error('Error connecting to Kafka:', error);
-        }
+        await this.kafkaService.connect();
+        console.log('KafkaProducerAdapter connected to Kafka');
+        //TODO: handle connection errors and retries
     }
 
     async publish(eventTopic: string, eventPayload: any): Promise<void> {
